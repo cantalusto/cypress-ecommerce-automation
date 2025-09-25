@@ -1,32 +1,26 @@
 name: Pipeline de Testes Cypress
 
-on:
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
+on: [push]
 
 jobs:
   cypress-run:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4 # ATUALIZADO
+        uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4 # ATUALIZADO
-        with:
-          node-version: '18'
-
-      - name: Install dependencies
-        run: npm ci
-
+      # Usa a Action oficial do Cypress que já instala Node,
+      # instala dependências, faz cache e roda os testes.
       - name: Cypress run
-        run: npx cypress run
+        uses: cypress-io/github-action@v6
+        with:
+          # Diz ao Cypress para rodar no navegador Chrome em modo headless
+          browser: chrome
 
+      # O passo para salvar os relatórios continua o mesmo
       - name: Upload artifacts
         if: always()
-        uses: actions/upload-artifact@v4 # ATUALIZADO
+        uses: actions/upload-artifact@v4
         with:
           name: cypress-artifacts
           path: |
